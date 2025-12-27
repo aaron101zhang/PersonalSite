@@ -1,8 +1,35 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --nav-bg: rgba(255, 255, 255, 1);
+  --nav-text: rgba(12, 12, 12, 1);
+  --accent: rgba(59, 130, 246, 1);
+  --dark-box-shadow:
+    0 10px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  /* --- Global Surface & Text --- */
+  --site-bg: rgba(244, 244, 245, 1); /* zinc-100 */
+  --site-text-base: rgba(24, 24, 27, 1); /* zinc-900 */
+
+  /* --- Hero State Buttons --- */
+  --hero-btn-bg: rgba(255, 255, 255, 1); /* White */
+  --hero-btn-text: rgba(12, 12, 12, 1); /* Near Black */
+  --hero-btn-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+  /* --- Navbar State Buttons --- */
+  --nav-btn-bg-active: #dbeafe; /* blue-50 */
+  --nav-btn-text-active: rgba(37, 99, 235, 1); /* blue-600 */
+  --nav-btn-text-idle: rgba(113, 113, 122, 1); /* zinc-500 */
+  --nav-bar-bg: rgba(255, 255, 255, 0.8); /* White w/ Opacity */
+
+  /* Navbar Glassmorphism (bg-white/80) */
+  --nav-bg: rgba(255, 255, 255, 0.8);
+  --nav-border: rgba(228, 228, 231, 1); /* zinc-200 */
+
+  /* --- Content Page State --- */
+  --content-box-bg: rgba(255, 255, 255, 1); /* White */
+  --content-box-text: rgba(12, 12, 12, 1); /* Near Black */
 }
 
 @theme inline {
@@ -16,6 +43,10 @@
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+    --nav-bg: rgba(24, 24, 27, 1); /* zinc-900 */
+    --nav-text: rgba(255, 255, 255, 1);
+    --accent: rgba(96, 165, 250, 1);
+    --dark-box-shadow: 0 0px 10px 1px #ededed;
   }
 }
 
@@ -23,4 +54,119 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+.mask-fade {
+  /* Adjust the percentages (10% and 90%) to control how deep the fade is */
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 20%,
+    black 80%,
+    transparent 100%
+  );
+  /* Ensure compatibility with Safari */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 20%,
+    black 80%,
+    transparent 100%
+  );
+}
+
+/* Apply to the content container */
+.subtle-scroll {
+  /* scrollbar-gutter: stable; Prevents layout shift when scrollbar appears */
+  /* scrollbar-color: auto transparent; */
+}
+
+/* 1. Hide scrollbar by default */
+.subtle-scroll::-webkit-scrollbar {
+  width: 6px;
+  /* transition: all 0.3s ease; */
+}
+
+.subtle-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.subtle-scroll::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 10px;
+}
+
+.subtle-scroll:hover::-webkit-scrollbar-thumb,
+.subtle-scroll:active::-webkit-scrollbar-thumb {
+  background: rgba(150, 150, 150, 0.4);
+}
+
+/* ::-webkit-scrollbar-track {
+  background:transparent
+} */
+
+.page-transition-box {
+  transition: none !important;
+}
+
+button {
+  cursor: pointer !important;
+}
+
+/* --- Layout States --- */
+
+/* Applied to the main wrapper to handle the global background */
+.theme-surface {
+  background-color: var(--site-bg);
+  color: var(--site-text-base);
+  transition: background-color 0.5s ease; /* Smooth transition for theme switching */
+}
+
+/* The style for the hero buttons while in their "Home" state */
+.hero-button-style {
+  background-color: var(--hero-btn-bg);
+  color: var(--hero-btn-text);
+  box-shadow: var(--hero-btn-shadow);
+  border-radius: 4vh;
+}
+
+/* The style for the inverted hero buttons while in their "Home" state */
+.hero-button-style-inverted {
+  background-color: var(--hero-btn-text);
+  color: var(--hero-btn-bg);
+  box-shadow: var(--hero-btn-shadow);
+  border-radius: 4vh;
+}
+
+/* The style for the expanded content card */
+.content-card-style {
+  background-color: var(--content-box-bg);
+  color: var(--content-box-text);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* The style for the expanded, inverted content card */
+.content-card-style-inverted {
+  background-color: var(--content-box-text);
+  color: var(--content-box-bg);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* --- Typography Helpers --- */
+.text-nav-idle {
+  color: var(--nav-btn-text-idle);
+}
+
+.text-nav-idle:hover {
+  color: var(--nav-btn-text-hover);
+}
+
+.text-nav-active {
+  /* text-blue-600 bg-blue-50 */
+  color: var(--nav-btn-text-active);
+  background-color: var(--nav-btn-bg-active);
+}
+
+.dark-box-shadow-adaptive {
+  box-shadow: var(--dark-box-shadow);
 }
